@@ -1,82 +1,67 @@
-# Getting Started with Create React App
+# Hackathon-2026
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains the source code for a full-stack application composed of a **React Frontend** (`my-app`) and a **FastAPI Backend** (`my-app/backend`).
 
-## Regulatory Pulse backend
+Below is the list of required software and tools that need to be installed, followed by setup instructions for local development.
 
-The FastAPI backend lives in [`backend`](./backend). Local services are defined in
-[`compose.yaml`](./compose.yaml): FastAPI, PostgreSQL with pgvector, Redis, and MinIO.
+---
 
-1. Copy `.env.example` to `.env` and replace the local placeholder secrets.
-2. Start Docker Desktop, then run `docker compose up --build`.
-3. Visit `http://localhost:8000/docs` and confirm
-   `http://localhost:8000/api/v1/health/live` returns `{"status":"ok"}`.
+## Required Software & System Dependencies
 
-The API container applies database migrations before it starts. Do not commit `.env`.
+To run this application locally, you will need to install the following software based on your preferred setup method:
 
-## Available Scripts
+### 1. Essential Development Tools (All Environments)
+*   **Git**: For version control.
+*   **Node.js**: Recommended version: **LTS (v18, v20, or v22)**.
+    *   Used to run the React frontend.
+*   **npm**: Comes bundled with Node.js.
+    *   Used to manage frontend dependencies and run commands.
 
-In the project directory, you can run:
+### 2. Option A: Containerized Development (Recommended)
+This is the easiest way to run the backend and all services without installing database engines natively.
+*   **Docker Desktop** (or Docker Engine with Docker Compose v2+).
+    *   Docker Compose manages and runs the FastAPI backend container and the supporting service infrastructure defined in [compose.yaml](file:///Users/pritampatel/Hackathon-2026/my-app/compose.yaml).
 
-### `npm start`
+### 3. Option B: Native Host-based Development
+If you prefer running the python application and dependencies natively on your local system without Docker:
+*   **Python**: Version **`>=3.12, <3.15`** (specifically targeted to `Python 3.13`).
+*   **`uv`**: A fast Python package installer and resolver.
+    *   Used for virtual environment creation and package synchronization (`uv sync --dev`).
+*   **PostgreSQL 17** with the [**pgvector**](https://github.com/pgvector/pgvector) extension.
+    *   The database service must support vector extensions.
+*   **Redis 7**: Used for caching and broker tasks.
+*   **MinIO**: An S3-compatible local object storage server.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Setup & Running Instructions
 
-### `npm test`
+### 1. Configure Environment Variables
+Copy the template `.env.example` inside the `my-app` directory to `.env`:
+```bash
+cp my-app/.env.example my-app/.env
+```
+Open [my-app/.env](file:///Users/pritampatel/Hackathon-2026/my-app/.env) and update any placeholder credentials as needed.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 2. Run Backend & Core Services (Docker Compose)
+Navigate to the `my-app` directory and start all services via Docker Compose:
+```bash
+cd my-app
+docker compose up --build
+```
+This will automatically launch:
+*   **FastAPI API Server**: `http://localhost:8000` (Swagger UI documentation available at `http://localhost:8000/docs`)
+*   **PostgreSQL Vector DB**: Port `5432`
+*   **Redis Server**: Port `6379`
+*   **MinIO S3 Console**: `http://localhost:9001` (Service at `http://localhost:9000`)
 
-### `npm run build`
+*Note: Database migrations are applied automatically during container startup.*
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 3. Run Frontend App (Local)
+In a separate terminal tab/window:
+```bash
+cd my-app
+npm install
+npm start
+```
+This will open the React app at `http://localhost:3000` in your web browser.
