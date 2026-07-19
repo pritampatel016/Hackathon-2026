@@ -1,6 +1,6 @@
 # Hackathon-2026
 
-This repository contains the source code for a full-stack application composed of a **React Frontend** (`my-app`) and a **FastAPI Backend** (`my-app/backend`).
+This repository contains a React frontend and a FastAPI backend in `backend`.
 
 Below is the list of required software and tools that need to be installed, followed by setup instructions for local development.
 
@@ -20,7 +20,7 @@ To run this application locally, you will need to install the following software
 ### 2. Option A: Containerized Development (Recommended)
 This is the easiest way to run the backend and all services without installing database engines natively.
 *   **Docker Desktop** (or Docker Engine with Docker Compose v2+).
-    *   Docker Compose manages and runs the FastAPI backend container and the supporting service infrastructure defined in [compose.yaml](file:///Users/pritampatel/Hackathon-2026/my-app/compose.yaml).
+    *   Docker Compose manages the FastAPI backend and its supporting services through [compose.yaml](/Users/pritampatel/Hackathon-2026/compose.yaml).
 
 ### 3. Option B: Native Host-based Development
 If you prefer running the python application and dependencies natively on your local system without Docker:
@@ -37,16 +37,15 @@ If you prefer running the python application and dependencies natively on your l
 ## Setup & Running Instructions
 
 ### 1. Configure Environment Variables
-Copy the template `.env.example` inside the `my-app` directory to `.env`:
+Copy the root environment template:
 ```bash
-cp my-app/.env.example my-app/.env
+cp .env.example .env
 ```
-Open [my-app/.env](file:///Users/pritampatel/Hackathon-2026/my-app/.env) and update any placeholder credentials as needed.
+Update the placeholder credentials in `.env` before starting the services.
 
 ### 2. Run Backend & Core Services (Docker Compose)
-Navigate to the `my-app` directory and start all services via Docker Compose:
+From the repository root, start all services:
 ```bash
-cd my-app
 docker compose up --build
 ```
 This will automatically launch:
@@ -60,7 +59,6 @@ This will automatically launch:
 ### 3. Run Frontend App (Local)
 In a separate terminal tab/window:
 ```bash
-cd my-app
 npm install
 npm start
 ```

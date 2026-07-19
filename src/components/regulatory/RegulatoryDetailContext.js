@@ -1,24 +1,23 @@
 import { createContext, useContext, useMemo, useState } from 'react';
-import { regulatoryChangeDetails } from '../../data/mockDashboardData';
 import RegulatoryChangeTable from './RegulatoryChangeTable';
 import RegulatoryDetailDrawer from './RegulatoryDetailDrawer';
 
 const RegulatoryDetailContext = createContext(null);
 
-export function RegulatoryDetailProvider({ children }) {
+export function RegulatoryDetailProvider({ children, changes = [] }) {
   const [selectedChange, setSelectedChange] = useState(null);
   const [tableTitle, setTableTitle] = useState(null);
   const value = useMemo(() => ({
-    openDetail: (id) => setSelectedChange(regulatoryChangeDetails.find((item) => item.id === id) || regulatoryChangeDetails[0]),
+    openDetail: (id) => setSelectedChange(changes.find((item) => item.id === id) || changes[0] || null),
     openTable: (title = 'Regulatory changes', ids) => {
       setTableTitle({ title, ids });
       setSelectedChange(null);
     },
-  }), []);
+  }), [changes]);
 
   const visibleChanges = tableTitle?.ids
-    ? regulatoryChangeDetails.filter((item) => tableTitle.ids.includes(item.id))
-    : regulatoryChangeDetails;
+    ? changes.filter((item) => tableTitle.ids.includes(item.id))
+    : changes;
 
   return (
     <RegulatoryDetailContext.Provider value={value}>

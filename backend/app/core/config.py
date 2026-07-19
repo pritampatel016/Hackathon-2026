@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_issuer: str = "regulatory-pulse"
     jwt_audience: str = "regulatory-pulse-api"
+    enable_development_auth: bool = True
+    development_demo_password: str = "RegPulse!2026"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

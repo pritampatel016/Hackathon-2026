@@ -20,8 +20,7 @@ const iconMap = {
 function KPICard({ label, value, delta, trend, icon }) {
   const Icon = iconMap[icon] || FileText;
   const { openTable } = useRegulatoryDetails();
-  const isNewRegulations = label === 'New Regulations Today';
-  const openKpiDetails = () => openTable(label, isNewRegulations ? ['ecb-dora', 'eba-aml', 'gdpr-transfer'] : undefined);
+  const openKpiDetails = () => openTable(label);
 
   return (
     <div className="glass-card kpi-card kpi-card-interactive" role="button" tabIndex={0} onClick={openKpiDetails} onKeyDown={(event) => event.key === 'Enter' && openKpiDetails()}>

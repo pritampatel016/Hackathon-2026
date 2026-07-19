@@ -1,14 +1,26 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { getSession } from './auth/session';
 import AppShell from './layout/AppShell';
 import Dashboard from './pages/Dashboard';
 import PlaceholderPage from './pages/PlaceholderPage';
+import Login from './pages/Login';
 import './styles/tokens.css';
 import './styles/dashboard.css';
+
+function ProtectedRoute() {
+  return getSession() ? <Outlet /> : <Navigate to="/login" replace />;
+}
+
+function LoginRoute() {
+  return getSession() ? <Navigate to="/" replace /> : <Login />;
+}
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="login" element={<LoginRoute />} />
+        <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
           <Route
@@ -83,6 +95,7 @@ function App() {
               />
             }
           />
+        </Route>
         </Route>
       </Routes>
     </BrowserRouter>

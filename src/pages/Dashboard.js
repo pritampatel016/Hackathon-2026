@@ -1,4 +1,3 @@
-import { kpiData } from '../data/mockDashboardData';
 import KPICard from '../components/kpi/KPICard';
 import CategoryPieChart from '../components/charts/CategoryPieChart';
 import PriorityDonutChart from '../components/charts/PriorityDonutChart';
@@ -15,20 +14,32 @@ import AIChatPanel from '../components/chat/AIChatPanel';
 import ComplianceTaskBoard from '../components/tasks/ComplianceTaskBoard';
 import RegulatoryPulse from '../components/pulse/RegulatoryPulse';
 import { RegulatoryDetailProvider, useRegulatoryDetails } from '../components/regulatory/RegulatoryDetailContext';
+import { useDashboardData } from '../hooks/useDashboardData';
 
 function Dashboard() {
+  const { data, loading, error } = useDashboardData();
   return (
-    <RegulatoryDetailProvider>
-      <DashboardContent />
+    <RegulatoryDetailProvider changes={data.changes}>
+      <DashboardContent data={data} loading={loading} error={error} />
     </RegulatoryDetailProvider>
   );
 }
 
-function DashboardContent() {
+function DashboardContent({ data, loading, error }) {
   const { openTable } = useRegulatoryDetails();
+  const kpiData = data.kpis ? [
+    { id: 'new-regs', label: 'New Regulations', value: data.kpis.new_regulations, delta: 'From live database', trend: 'up', icon: 'file' },
+    { id: 'critical-risks', label: 'Critical Changes', value: data.kpis.critical_changes, delta: 'Requires action', trend: 'warning', icon: 'shield' },
+    { id: 'pending-alerts', label: 'Pending Alerts', value: data.kpis.pending_alerts, delta: 'Awaiting review', trend: 'up', icon: 'alert' },
+    { id: 'open-tasks', label: 'Open Tasks', value: data.kpis.open_tasks, delta: 'In progress', trend: 'neutral', icon: 'clock' },
+    { id: 'departments', label: 'Departments Impacted', value: data.kpis.departments_impacted, delta: 'Live coverage', trend: 'neutral', icon: 'building' },
+    { id: 'ai-confidence', label: 'AI Confidence Score', value: `${data.kpis.average_ai_confidence}%`, delta: 'Average assessment', trend: 'up', icon: 'brain' },
+  ] : [];
   return (
     <>
-      <RegulatoryPulse />
+      {error && <p className="dashboard-data-status" role="alert">{error}</p>}
+      {loading && <p className="dashboard-data-status" aria-live="polite">Loading live dashboard data…</p>}
+      <RegulatoryPulse items={data.pulse} />
 
       <div className="kpi-row">
         {kpiData.map((kpi) => (
@@ -72,10 +83,10 @@ function DashboardContent() {
         </div>
 
         <div className="span-8">
-          <RecentDocuments />
+          <RecentDocuments documents={data.publications} />
         </div>
         <div className="span-4">
-          <ComplianceTaskBoard />
+          <ComplianceTaskBoard tasks={data.tasks} />
         </div>
 
         <div className="span-12">

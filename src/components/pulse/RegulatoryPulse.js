@@ -1,5 +1,4 @@
 import { Radio } from 'lucide-react';
-import { regulatoryPulseData } from '../../data/mockDashboardData';
 import { useRegulatoryDetails } from '../regulatory/RegulatoryDetailContext';
 
 function PulseItem({ item, onOpen }) {
@@ -13,7 +12,7 @@ function PulseItem({ item, onOpen }) {
   );
 }
 
-function RegulatoryPulse() {
+function RegulatoryPulse({ items = [] }) {
   const { openDetail } = useRegulatoryDetails();
   return (
     <section className="regulatory-pulse" aria-label="Regulatory Pulse live updates">
@@ -26,12 +25,12 @@ function RegulatoryPulse() {
       <div className="regulatory-pulse-viewport">
         <div className="regulatory-pulse-track">
           <div className="regulatory-pulse-group">
-            {regulatoryPulseData.map((item) => (
+            {items.map((item) => (
               <PulseItem key={item.id} item={item} onOpen={openDetail} />
             ))}
           </div>
           <div className="regulatory-pulse-group" aria-hidden="true">
-            {regulatoryPulseData.map((item) => (
+            {items.map((item) => (
               <PulseItem key={`${item.id}-duplicate`} item={item} onOpen={openDetail} />
             ))}
           </div>

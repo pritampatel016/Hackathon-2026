@@ -1,9 +1,11 @@
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app.core.database import SessionLocal
 from app.models.organization import Organization
+from app.models.user import User
 from app.models.regulatory import (
     Alert,
     ComplianceTask,
@@ -16,17 +18,44 @@ from app.models.regulatory import (
 )
 
 DEMO_ORGANIZATION_NAME = "Demo European Bank"
+DEMO_USER_EMAIL = "compliance.officer@demo-bank.local"
+
+
+def ensure_demo_user(db: Session, organization_id) -> None:
+    if db.scalar(select(User.id).where(User.organization_id == organization_id, User.email == DEMO_USER_EMAIL)):
+        return
+    db.add(
+        User(
+            organization_id=organization_id,
+            email=DEMO_USER_EMAIL,
+            display_name="Demo Compliance Officer",
+            role="compliance_officer",
+        )
+    )
+    db.commit()
 
 
 def seed_demo_data() -> None:
     with SessionLocal() as db:
-        if db.scalar(select(Organization.id).where(Organization.name == DEMO_ORGANIZATION_NAME)):
+        existing_organization_id = db.scalar(
+            select(Organization.id).where(Organization.name == DEMO_ORGANIZATION_NAME)
+        )
+        if existing_organization_id:
+            ensure_demo_user(db, existing_organization_id)
             return
 
         now = datetime.now(timezone.utc)
         organization = Organization(name=DEMO_ORGANIZATION_NAME)
         db.add(organization)
         db.flush()
+        db.add(
+            User(
+                organization_id=organization.id,
+                email=DEMO_USER_EMAIL,
+                display_name="Demo Compliance Officer",
+                role="compliance_officer",
+            )
+        )
 
         items = [
             ("ECB", "European Central Bank", "New DORA Guideline Published (Critical)", Priority.CRITICAL, 94),
