@@ -2,6 +2,18 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Regulatory Pulse backend
+
+The FastAPI backend lives in [`backend`](./backend). Local services are defined in
+[`compose.yaml`](./compose.yaml): FastAPI, PostgreSQL with pgvector, Redis, and MinIO.
+
+1. Copy `.env.example` to `.env` and replace the local placeholder secrets.
+2. Start Docker Desktop, then run `docker compose up --build`.
+3. Visit `http://localhost:8000/docs` and confirm
+   `http://localhost:8000/api/v1/health/live` returns `{"status":"ok"}`.
+
+The API container applies database migrations before it starts. Do not commit `.env`.
+
 ## Available Scripts
 
 In the project directory, you can run:
